@@ -28,6 +28,8 @@ class ApplicationConfigTest {
             "org.springframework.http",
             "org.springframework.web.HttpLogging",
             "org.springframework.web.method.HandlerMethod",
+            "org.springframework.web.servlet.DispatcherServlet",
+            "org.springframework.security.web",
             "org.springframework.jdbc",
             "org.postgresql",
             "org.apache.tomcat",
@@ -81,6 +83,7 @@ class ApplicationConfigTest {
                 "spring.mvc.formcontent.filter.enabled", "false",
                 "spring.jackson.parser.include-source-in-location", "false",
                 "spring.datasource.hikari.data-source-properties.logServerErrorDetail", "false",
+                "spring.datasource.hikari.data-source-properties.socketTimeout", "30",
                 "spring.datasource.hikari.connection-timeout", "3000");
         assertProperties(expected);
         assertProperties(expected, "spring.profiles.active=localdev");

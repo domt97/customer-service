@@ -80,19 +80,19 @@ public class SecurityConfig {
         return security.otherChain(http, rules -> rules.requestMatchers(actuator).permitAll());
     }
 
-    /** Resolves {@code @CurrentUser UserId} parameters. Static: no cycle with the security beans. */
+    /** Resolves {@code @CurrentCustomer CustomerId} parameters. Static: no cycle with the security beans. */
     @Configuration(proxyBeanMethods = false)
-    static class CurrentUserMvcConfig implements WebMvcConfigurer {
+    static class CurrentCustomerMvcConfig implements WebMvcConfigurer {
 
         private final OmsSecurity security;
 
-        CurrentUserMvcConfig(OmsSecurity security) {
+        CurrentCustomerMvcConfig(OmsSecurity security) {
             this.security = security;
         }
 
         @Override
         public void addArgumentResolvers(List<HandlerMethodArgumentResolver> resolvers) {
-            resolvers.add(security.currentUserResolver());
+            resolvers.add(new CurrentCustomerArgumentResolver(security.currentUserResolver()));
         }
     }
 }
