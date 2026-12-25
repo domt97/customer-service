@@ -20,7 +20,7 @@ spring:
         enabled: false
   jackson:
     parser:
-      # A JSON parse error must not quote the request body (it holds a name and a phone).
+      # A JSON parse error must not quote the whole body. Its message can still hold a value (a name or a phone): never log it.
       include-source-in-location: false
 
   # Database `customer`, schema `customer`. Flyway creates the schema (flyway.schemas below).
@@ -39,6 +39,9 @@ spring:
         # Without this, pgjdbc puts the server's DETAIL ("Failing row contains (...)", with the name and phone) into the
         # exception message. Every connection to this database must set it (see Flyway below).
         logServerErrorDetail: false
+        # Seconds. Ends a read on a connection whose network is gone; the 5 s transaction timeout cannot. Flyway shares this
+        # DataSource: a migration statement that needs longer must raise it.
+        socketTimeout: 30
 
   flyway:
     enabled: true
@@ -105,6 +108,9 @@ logging:
     "[org.springframework.web.HttpLogging]": INFO
     # Handler method invocation: TRACE logs the argument values.
     "[org.springframework.web.method.HandlerMethod]": INFO
+    # Request lines with their query string, at DEBUG and TRACE.
+    "[org.springframework.web.servlet.DispatcherServlet]": INFO
+    "[org.springframework.security.web]": INFO
     # Statement parameters: TRACE logs every bound value.
     "[org.springframework.jdbc]": INFO
     "[org.postgresql]": INFO

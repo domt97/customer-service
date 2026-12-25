@@ -4,7 +4,6 @@ import com.dotran.oms.customer.support.PostgresIT;
 import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Test;
 import org.springframework.boot.test.web.server.LocalManagementPort;
-import org.springframework.boot.test.web.server.LocalServerPort;
 
 import java.io.ByteArrayInputStream;
 import java.net.URI;
@@ -18,13 +17,11 @@ import static org.assertj.core.api.Assertions.assertThat;
 
 /**
  * What the two real ports answer. Spring Boot applies the security chains to the management port too, so an unknown path
- * there is 401, not 404. No well-formed token is sent (it would make the service fetch keys, a 503).
+ * there is 401, not 404.
  */
 @DisplayName("Closed by default (real servers)")
 class ClosedServiceIT extends PostgresIT {
 
-    @LocalServerPort
-    private int serverPort;
     @LocalManagementPort
     private int managementPort;
 
