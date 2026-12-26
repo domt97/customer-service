@@ -107,6 +107,8 @@ Branch **from `develop`** (`feature/…`, `fix/…`), PR **into `develop`**. Nev
 - `SPRING_PROFILES_ACTIVE=localdev ./gradlew bootRun`: the local Postgres (database `customer`) and Keycloak of the
   `development` repo; Swagger at `http://localhost:8098/swagger-ui.html`, health at
   `http://localhost:9098/actuator/health`.
+- In Docker: `Dockerfile` copies the jar that `./gradlew bootJar` built; `development`'s `docker/apps.sh up` builds and starts it with the other services
+  (its `docs/local-apps.md`). A setting with a `localhost` default needs its container address in that repo's `docker-compose.apps.yml`.
 - Elsewhere `OMS_SECURITY_ISSUER_URI` and `OMS_SECURITY_JWK_SET_URI` are required (no default), and `DB_URL` (with
   `currentSchema=customer`), `DB_USER`, `DB_PASSWORD`.
 
